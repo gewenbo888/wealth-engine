@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #06070b;
+  --gold: #e2ad44;
+  --jade: #25c08a;
+  --cyan: #2cc1e6;
+  --rose: #ef5a72;
+  --ghost: #ece6d8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--ghost);
+}
+
+body {
+  background-color: #06070b;
+  background-image:
+    radial-gradient(ellipse 1100px 620px at 13% -10%, rgba(226, 173, 68, 0.16), transparent 60%),
+    radial-gradient(ellipse 980px 540px at 92% 2%, rgba(44, 193, 230, 0.10), transparent 62%),
+    radial-gradient(ellipse 1280px 720px at 50% 122%, rgba(37, 192, 138, 0.12), transparent 60%);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.003em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(226, 173, 68, 0.38); color: #fff7e6; }
+
+/* luxury serif display — civilizational gravitas */
+.display { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 600; letter-spacing: -0.012em; font-optical-sizing: auto; }
+.zh { font-family: "Noto Serif SC", serif; font-weight: 500; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.62rem; color: #ffe2a0;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* glowing signal text */
+.gold-text {
+  color: #ffe2a0;
+  text-shadow: 0 0 24px rgba(226, 173, 68, 0.65), 0 0 70px rgba(191, 143, 48, 0.32);
+}
+.jade-text {
+  color: #93efc9;
+  text-shadow: 0 0 22px rgba(37, 192, 138, 0.6);
+}
+.cyan-text {
+  color: #a6ebfa;
+  text-shadow: 0 0 22px rgba(44, 193, 230, 0.55);
+}
+.rose-text {
+  color: #fcb3c0;
+  text-shadow: 0 0 22px rgba(239, 90, 114, 0.5);
+}
+
+/* holographic instrument panel — gold-leaf glass on ink */
+.holo {
+  background: linear-gradient(155deg, rgba(24, 29, 42, 0.66), rgba(8, 9, 15, 0.92));
+  border: 1px solid rgba(255, 226, 160, 0.12);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.holo:hover { border-color: rgba(226, 173, 68, 0.4); box-shadow: 0 0 40px -16px rgba(226, 173, 68, 0.5); }
+
+/* terminal panel — sharper, Bloomberg-style framed surface */
+.terminal {
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.9), rgba(8, 9, 15, 0.96));
+  border: 1px solid rgba(255, 226, 160, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 160, 0.06);
+}
+
+/* spectrum divider — gold → jade → cyan */
+.rule-gold {
+  background: linear-gradient(90deg, transparent, rgba(226,173,68,0.7) 16%, rgba(37,192,138,0.5) 50%, rgba(44,193,230,0.5) 84%, transparent);
+}
+
+/* faint ledger grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 226, 160, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 226, 160, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* animated dash flow for value streams / network edges */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning terminal ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 40s linear infinite; }
+
+/* slow rotation for coins / turbines / orbital ledgers */
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 24s linear infinite; transform-origin: center; }
+
+/* shimmer pass for gold-leaf accents */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(255,226,160,0.55) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3.4s linear infinite;
+}
+
+/* blinking caret */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #06070b; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #2a210f, #3a2e14); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #bf8f30; }
